@@ -1,0 +1,26 @@
+# ManimGL renders and media outputs
+media/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.png
+*.jpg
+*.jpeg
+*.gif
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Editors & OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
