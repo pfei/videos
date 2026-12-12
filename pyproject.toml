@@ -1,0 +1,13 @@
+[project]
+name = "manimgl-lab"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "av>=19.0.2",
+    "ipython>=9.19.1",
+    "manimgl>=1.7.2",
+    "setuptools<81",
+]
+
+[tool.uv.sources]
+manimgl = { git = "https://github.com/3b1b/manim.git" }
