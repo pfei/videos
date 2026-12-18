@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import os
+from typing import Literal
+
 import numpy as np
 from manimlib import (
     BLUE_D,
@@ -34,16 +37,69 @@ from numpy.typing import NDArray
 type Vec3 = NDArray[np.float64]
 type Edge = tuple[str, str]
 type DistanceMap = dict[str, int]
+type Lang = Literal["en", "fr"]
+
+TRANSLATIONS: dict[Lang, dict[str, str]] = {
+    "en": {
+        "title": "Graph Theory: Center vs. Median",
+        "subtitle": (
+            "Why minimizing the worst-case distance "
+            "differs from minimizing total distance"
+        ),
+        "step_d": "Step 1: Distances from node D",
+        "stats_d": (
+            r"\text{Node D:} \quad \text{Eccentricity (max)} = 2 "
+            r"\quad | \quad \text{Total Sum} = 1+1+1+0+1+2 = 6"
+        ),
+        "step_e": "Step 2: Distances from node E",
+        "stats_e": (
+            r"\text{Node E:} \quad \text{Eccentricity (max)} = 2 "
+            r"\quad | \quad \text{Total Sum} = 2+2+2+1+0+1 = 8"
+        ),
+        "clique_note": (
+            "Dense cluster {A, B, C}: distance 1 from D, but distance 2 from E"
+        ),
+        "centers": "Centers (min max-distance = 2):  D and E",
+        "median": "Unique Median (min sum = 6):      D only",
+    },
+    "fr": {
+        "title": "Théorie des graphes : centre vs médiane",
+        "subtitle": (
+            "Pourquoi minimiser la distance maximale "
+            "diffère de minimiser la distance totale"
+        ),
+        "step_d": "Étape 1 : distances depuis le sommet D",
+        "stats_d": (
+            r"\text{Sommet D :} \quad \text{Excentricité (max)} = 2 "
+            r"\quad | \quad \text{Somme totale} = 1+1+1+0+1+2 = 6"
+        ),
+        "step_e": "Étape 2 : distances depuis le sommet E",
+        "stats_e": (
+            r"\text{Sommet E :} \quad \text{Excentricité (max)} = 2 "
+            r"\quad | \quad \text{Somme totale} = 2+2+2+1+0+1 = 8"
+        ),
+        "clique_note": (
+            "Cluster dense {A, B, C} : distance 1 de D, mais distance 2 de E"
+        ),
+        "centers": "Centres (distance max min = 2) :  D et E",
+        "median": "Médiane unique (somme min = 6) :  D uniquement",
+    },
+}
+
+
+def get_lang() -> Lang:
+    value = os.environ.get("DEMO_LANG", "en").strip().lower()
+    return "fr" if value == "fr" else "en"
 
 
 class CenterVsMedianDemo(Scene):
     def construct(self) -> None:
-        title = Text("Graph Theory: Center vs. Median", font_size=40).to_edge(
-            UP, buff=0.4
-        )
+        lang = get_lang()
+        t = TRANSLATIONS[lang]
+
+        title = Text(t["title"], font_size=40).to_edge(UP, buff=0.4)
         subtitle = Text(
-            "Why minimizing the worst-case distance "
-            "differs from minimizing total distance",
+            t["subtitle"],
             font_size=22,
             color=GREY_B,
         ).next_to(title, DOWN, buff=0.15)
@@ -112,12 +168,12 @@ class CenterVsMedianDemo(Scene):
                 badges.add(badge)
             return badges
 
-        step_text = Text(
-            "Step 1: Distances from node D", font_size=26, color=GREEN_C
-        ).to_edge(DOWN, buff=1.1)
+        step_text = Text(t["step_d"], font_size=26, color=GREEN_C).to_edge(
+            DOWN, buff=1.1
+        )
         badges_d = create_dist_badges(dist_d, GREEN_C)
         stats_d = Tex(
-            r"\text{Node D:} \quad \text{Eccentricity (max)} = 2 \quad | \quad \text{Total Sum} = 1+1+1+0+1+2 = 6",
+            t["stats_d"],
             font_size=28,
             color=GREEN_C,
         ).to_edge(DOWN, buff=0.45)
@@ -130,12 +186,12 @@ class CenterVsMedianDemo(Scene):
         self.play(Write(stats_d))
         self.wait(1.5)
 
-        step_text_e = Text(
-            "Step 2: Distances from node E", font_size=26, color=ORANGE
-        ).to_edge(DOWN, buff=1.1)
+        step_text_e = Text(t["step_e"], font_size=26, color=ORANGE).to_edge(
+            DOWN, buff=1.1
+        )
         badges_e = create_dist_badges(dist_e, ORANGE)
         stats_e = Tex(
-            r"\text{Node E:} \quad \text{Eccentricity (max)} = 2 \quad | \quad \text{Total Sum} = 2+2+2+1+0+1 = 8",
+            t["stats_e"],
             font_size=28,
             color=ORANGE,
         ).to_edge(DOWN, buff=0.45)
@@ -161,7 +217,7 @@ class CenterVsMedianDemo(Scene):
         )
         clique_note = (
             Text(
-                "Dense cluster {A, B, C}: distance 1 from D, but distance 2 from E",
+                t["clique_note"],
                 font_size=22,
                 color=YELLOW,
             )
@@ -176,12 +232,12 @@ class CenterVsMedianDemo(Scene):
         verdict = (
             VGroup(
                 Text(
-                    "Centers (min max-distance = 2):  D and E",
+                    t["centers"],
                     font_size=26,
                     color=WHITE,
                 ),
                 Text(
-                    "Unique Median (min sum = 6):      D only",
+                    t["median"],
                     font_size=26,
                     color=GREEN_C,
                 ),
@@ -196,3 +252,4 @@ class CenterVsMedianDemo(Scene):
             Indicate(nodes["E"], color=ORANGE, scale_factor=1.15),
         )
         self.wait(3)
+        self.embed()
