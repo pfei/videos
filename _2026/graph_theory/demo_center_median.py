@@ -1,9 +1,20 @@
 # Run from videos/:
-# 1. French:       DEMO_LANG=fr uv run manimgl _2026/graph_theory/demo_center_median.py
-# 2. Default (=en): uv run manimgl _2026/graph_theory/demo_center_median.py
-# 3. English:      DEMO_LANG=en uv run manimgl _2026/graph_theory/demo_center_median.py
-
-# IPython: uncomment `# self.embed()` in `construct()` to drop into the shell.
+# 1. French:
+# DEMO_LANG=fr uv run manimgl _2026/graph_theory/demo_center_median.py \
+#    CenterVsMedianDemo
+# 2. Default (=en):
+# uv run manimgl _2026/graph_theory/demo_center_median.py CenterVsMedianDemo
+# 3. English:
+# DEMO_LANG=en uv run manimgl _2026/graph_theory/demo_center_median.py \
+#    CenterVsMedianDemo
+#
+# Interactive IPython session after construct():
+# DEMO_EMBED=1 DEMO_LANG=en uv run manimgl _2026/graph_theory/demo_center_median.py \
+#    CenterVsMedianDemo
+#
+# Write video file:
+# DEMO_LANG=en uv run manimgl _2026/graph_theory/demo_center_median.py \
+#     CenterVsMedianDemo -w
 
 from __future__ import annotations
 
@@ -178,7 +189,8 @@ class CenterVsMedianDemo(Scene):
         self._highlight_cluster(t)
         self._show_verdict(t, nodes, badges_e, step_text, stats_d)
         self.wait(WAIT_LONG * 2)
-        # self.embed() # uncomment this line to drop into Ipython shell
+        if os.environ.get("DEMO_EMBED", "0") == "1":
+            self.embed()
 
     def _intro(self, t: dict[str, str]) -> None:
         title = Text(t["title"], font_size=40).to_edge(UP, buff=0.4)
