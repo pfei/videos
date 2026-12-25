@@ -110,16 +110,22 @@ def get_lang() -> Lang:
     return "fr" if value == "fr" else "en"
 
 
+def _cycle_fraction(t: float, period_s: float) -> float:
+    """Position inside the current cycle, from 0 (start) to 1 (end)."""
+    return float((t % period_s) / period_s)
+
+
 HEART_BPM = 120
 HEART_FREQ_HZ = HEART_BPM / 60.0  # 2.0 Hz
 HEART_PERIOD_S = 1.0 / HEART_FREQ_HZ  # 0.5 s
 
 
 def pulse(t: float) -> float:
-    phase = (t % HEART_PERIOD_S) / HEART_PERIOD_S
+    # u = 0.35 -> 35% through the beat (peak); u = 0.7 -> 70% (dip).
+    # In physics, wave phase is usually phi(t) = 2*pi*t/T + phi_0 (in rad).
+    u = _cycle_fraction(t, HEART_PERIOD_S)
     return float(
-        np.exp(-((phase - 0.35) ** 2) / 0.015)
-        - 0.25 * np.exp(-((phase - 0.7) ** 2) / 0.01)
+        np.exp(-((u - 0.35) ** 2) / 0.015) - 0.25 * np.exp(-((u - 0.7) ** 2) / 0.01)
     )
 
 
@@ -129,8 +135,10 @@ BREATH_PERIOD_S = 1.0 / BREATH_FREQ_HZ  # 5.0 s
 
 
 def breath_volume(t: float) -> float:
-    phase = (t % BREATH_PERIOD_S) / BREATH_PERIOD_S
-    return float(0.5 - 0.5 * np.cos(2.0 * np.pi * phase))
+    # 2*pi*u sweeps one full turn per cycle; for cosine, this matches
+    # cos(2*pi*t/T) with no visible jump on the curve.
+    u = _cycle_fraction(t, BREATH_PERIOD_S)
+    return float(0.5 - 0.5 * np.cos(2.0 * np.pi * u))
 
 
 class PeriodFrequencyDemo(Scene):
