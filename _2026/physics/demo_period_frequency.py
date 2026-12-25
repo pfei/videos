@@ -1,8 +1,14 @@
 # Run from videos/:
-# DEMO_LANG=fr uv run manimgl _2026/physics/demo_period_frequency.py
-# DEMO_LANG=en uv run manimgl _2026/physics/demo_period_frequency.py
-# uv run manimgl _2026/physics/demo_period_frequency.py
-# # ("en" by default, if no env variable)
+# DEMO_LANG=fr uv run manimgl _2026/physics/demo_period_frequency.py PeriodFrequencyDemo
+# DEMO_LANG=en uv run manimgl _2026/physics/demo_period_frequency.py PeriodFrequencyDemo
+# uv run manimgl _2026/physics/demo_period_frequency.py PeriodFrequencyDemo
+#   ("en" by default, if no env variable)
+#
+# Interactive IPython session after construct():
+# DEMO_EMBED=1 DEMO_LANG=en uv run manimgl _2026/physics/demo_period_frequency.py PeriodFrequencyDemo
+#
+# Write video file:
+# DEMO_LANG=en uv run manimgl _2026/physics/demo_period_frequency.py PeriodFrequencyDemo -w
 
 from __future__ import annotations
 
@@ -148,7 +154,9 @@ class PeriodFrequencyDemo(Scene):
         self.wait(WAIT_LONG)
 
         self.play(FadeOut(breath_group))
-        self.embed()
+
+        if os.environ.get("DEMO_EMBED", "0") == "1":
+            self.embed()
 
     def _intro(self, t: dict[str, str]) -> VGroup:
         title = Text(t["title"], font_size=40).to_edge(UP, buff=0.45)
