@@ -14,9 +14,10 @@ Les animations sont organisées par année (`_2026/`, etc.), sur le modèle du d
 
 ## Animations
 
-| Sujet                                   | Script                                                                                 | Vidéo                           |
-| :-------------------------------------- | :------------------------------------------------------------------------------------- | :------------------------------ |
-| Théorie des graphes — Centre et médiane | [`_2026/graph_theory/demo_center_median.py`](_2026/graph_theory/demo_center_median.py) | [Voir](https://youtube.com/...) |
+| Sujet                                   | Script                                                                                 |
+| :-------------------------------------- | :------------------------------------------------------------------------------------- |
+| Théorie des graphes — Centre et médiane | [`_2026/graph_theory/demo_center_median.py`](_2026/graph_theory/demo_center_median.py) |
+| Physique — Période et fréquence         | [`_2026/physics/demo_period_frequency.py`](_2026/physics/demo_period_frequency.py)     |
 
 ______________________________________________________________________
 

@@ -14,9 +14,10 @@ Animations are organized chronologically by year (`_2026/`, etc.), following the
 
 ## Animations
 
-| Topic                          | Script                                                                                 | Video                            |
-| :----------------------------- | :------------------------------------------------------------------------------------- | :------------------------------- |
-| Graph Theory — Center & Median | [`_2026/graph_theory/demo_center_median.py`](_2026/graph_theory/demo_center_median.py) | [Watch](https://youtube.com/...) |
+| Topic                          | Script                                                                                 |
+| :----------------------------- | :------------------------------------------------------------------------------------- |
+| Graph Theory — Center & Median | [`_2026/graph_theory/demo_center_median.py`](_2026/graph_theory/demo_center_median.py) |
+| Physics — Period & Frequency   | [`_2026/physics/demo_period_frequency.py`](_2026/physics/demo_period_frequency.py)     |
 
 ______________________________________________________________________
 
